@@ -1,0 +1,53 @@
+# Stage 1: Build React + TypeScript + Tailwind v4 Vite assets
+FROM node:22-alpine AS assets
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --legacy-peer-deps
+
+COPY resources ./resources
+COPY public ./public
+COPY vite.config.js tsconfig.json ./
+RUN npm run build
+
+# Stage 2: Production PHP 8.4 + Nginx OCI Container for Vercel Functions & Cloud Run
+FROM php:8.4-fpm-alpine
+
+RUN apk add --no-cache nginx
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+COPY composer.json composer.lock ./
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --prefer-dist \
+    --optimize-autoloader \
+    --no-scripts
+
+COPY . .
+COPY --from=assets /app/public/build ./public/build
+
+# Pre-bake seeded SQLite snapshot at build time for <5ms cold-start copy into /tmp
+RUN mkdir -p storage/framework/cache/data \
+             storage/framework/sessions \
+             storage/framework/views \
+             storage/logs \
+             bootstrap/cache \
+    && rm -f database/database.sqlite database/prebuilt.sqlite \
+    && touch database/prebuilt.sqlite \
+    && APP_ENV=production \
+       APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')" \
+       DB_CONNECTION=sqlite \
+       DB_DATABASE=/var/www/html/database/prebuilt.sqlite \
+       php artisan migrate:fresh --seed --force \
+    && php artisan package:discover --ansi \
+    && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database \
+    && chmod +x /var/www/html/docker/entrypoint.sh
+
+COPY docker/php-fpm.conf /usr/local/etc/php-fpm.d/zz-thesisflow.conf
+
+EXPOSE 80
+ENTRYPOINT ["/var/www/html/docker/entrypoint.sh"]
