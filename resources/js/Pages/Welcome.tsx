@@ -1,16 +1,8 @@
 import React, { useState } from 'react';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import {
-    ArrowRight,
-    CalendarClock,
-    FileDiff,
-    GitBranch,
-    GraduationCap,
-    KeyRound,
-    ShieldCheck,
-    Sparkles,
-} from 'lucide-react';
+import { ArrowRight, Lock } from 'lucide-react';
 import TopicSimilarityCopilot from '@/Components/TopicSimilarityCopilot';
+import { BinusBrandLockup, BinusRibbonBar } from '@/Components/BinusBrand';
 import { AuthUser } from '@/types/thesis';
 
 interface DemoAccount {
@@ -35,7 +27,7 @@ interface Props {
 export default function Welcome({ demoAccounts, stats }: Props) {
     const { auth } = usePage<{ auth: { user: AuthUser | null } }>().props;
     const [loadingRole, setLoadingRole] = useState<string | null>(null);
-    const [showManualLogin, setShowManualLogin] = useState(false);
+    const [loginTab, setLoginTab] = useState<'quick' | 'credentials'>('quick');
 
     const loginForm = useForm({
         email: 'raffy.pasha@thesisflow.ac.id',
@@ -60,247 +52,241 @@ export default function Welcome({ demoAccounts, stats }: Props) {
 
     return (
         <>
-            <Head title="Platform Manajemen Skripsi, Similarity Copilot & Auto-Scheduler Sidang" />
+            <Head title="Portal Skripsi & Penjadwalan Sidang" />
 
-            <div className="min-h-screen bg-slate-50">
-                {/* Top Navigation */}
-                <header className="border-b border-slate-200/80 bg-white/90 backdrop-blur">
-                    <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-                        <div className="flex items-center gap-2.5">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
-                                <GraduationCap className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <span className="text-base font-extrabold tracking-tight text-slate-900">
-                                    Thesis<span className="text-indigo-600">Flow</span>
-                                </span>
-                                <span className="ml-2 hidden rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600 sm:inline-block">
-                                    Laravel 13 • Inertia React • TypeScript
-                                </span>
-                            </div>
-                        </div>
+            <div className="min-h-screen bg-[#F4F6F8] text-[#181916]">
+                <BinusRibbonBar />
 
-                        <div className="flex items-center gap-3">
-                            {auth?.user ? (
+                {/* Institutional Masthead */}
+                <header className="border-b border-[#071930] bg-[#0B2545] text-white">
+                    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+                        <BinusBrandLockup inverted />
+
+                        <div className="flex items-center gap-4">
+                            <div className="hidden text-right text-xs sm:block">
+                                <div className="font-medium text-slate-200">Periode Akademik Genap 2026/2027</div>
+                                <div className="font-mono text-[11px] text-[#7CC8F8]">
+                                    Kemanggisan • Alam Sutera • Senayan
+                                </div>
+                            </div>
+
+                            {auth?.user && (
                                 <Link
                                     href="/dashboard"
-                                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-indigo-700"
+                                    className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#E27F2D] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#CC6E20]"
                                 >
-                                    Buka Dashboard ({auth.user.name})
+                                    Lanjut ke Workspace ({auth.user.name.split(' ')[0]})
                                     <ArrowRight className="h-3.5 w-3.5" />
                                 </Link>
-                            ) : (
-                                <button
-                                    type="button"
-                                    onClick={() => setShowManualLogin((v) => !v)}
-                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                                >
-                                    <KeyRound className="h-3.5 w-3.5" />
-                                    {showManualLogin ? 'Tutup Form Login' : 'Login Email / Password'}
-                                </button>
                             )}
                         </div>
                     </div>
                 </header>
 
-                <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-                    {/* Optional Standard Login Drawer */}
-                    {showManualLogin && (
-                        <form
-                            onSubmit={submitManualLogin}
-                            className="mb-8 mx-auto max-w-md rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm space-y-3"
-                        >
-                            <div className="text-sm font-bold text-slate-900">Login Akun Kampus</div>
-                            <div>
-                                <label className="block text-xs font-semibold text-slate-700">Email Kampus</label>
-                                <input
-                                    type="email"
-                                    required
-                                    value={loginForm.data.email}
-                                    onChange={(e) => loginForm.setData('email', e.target.value)}
-                                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
-                                />
-                                {loginForm.errors.email && (
-                                    <p className="mt-1 text-xs text-rose-600">{loginForm.errors.email}</p>
-                                )}
-                            </div>
-                            <div>
-                                <label className="block text-xs font-semibold text-slate-700">
-                                    Password (default demo: <code className="font-mono">password123</code>)
-                                </label>
-                                <input
-                                    type="password"
-                                    required
-                                    value={loginForm.data.password}
-                                    onChange={(e) => loginForm.setData('password', e.target.value)}
-                                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
-                                />
-                            </div>
-                            <button
-                                type="submit"
-                                disabled={loginForm.processing}
-                                className="w-full cursor-pointer rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-700"
-                            >
-                                Masuk ke Workspace
-                            </button>
-                        </form>
-                    )}
-
-                    {/* Hero Section */}
-                    <div className="text-center max-w-3xl mx-auto space-y-4">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700">
-                            <Sparkles className="h-3.5 w-3.5" />
-                            Campus Ecosystem & Academic Workflow Engineering
+                {/* Sub-bar breadcrumb / status */}
+                <div className="border-b border-[#D5DCE3] bg-white">
+                    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-[#525D6A] sm:px-6 lg:px-8">
+                        <div>
+                            Layanan Akademik Skripsi Terpadu — Pengajuan Topik, Bimbingan Bab, dan Penjadwalan Sidang
                         </div>
-                        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-                            Orkestrasi Skripsi, Revisi Bab &{' '}
-                            <span className="bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text text-transparent">
-                                Auto-Scheduler Sidang
+                        <div className="flex items-center gap-4 font-mono text-[11px] tabular-nums">
+                            <span>
+                                Skripsi Aktif: <strong className="text-[#0B2545]">{stats.active_theses}</strong>
                             </span>
-                        </h1>
-                        <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                            Menggantikan proses bimbingan manual di chat & spreadsheet dengan{' '}
-                            <strong>TF-IDF Semantic Topic Similarity</strong>, <strong>LCS Chapter Diff Versioning</strong>,{' '}
-                            <strong>Strict Lifecycle State Machine</strong>, dan{' '}
-                            <strong>Constraint-Satisfaction Defense Scheduler</strong> bebas bentrok.
-                        </p>
-
-                        {/* Live Campus Metrics */}
-                        <div className="pt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                            <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                <div className="font-mono text-xl font-extrabold text-indigo-600">
-                                    {stats.active_theses}
-                                </div>
-                                <div className="text-[11px] font-medium text-slate-500">Skripsi Aktif</div>
-                            </div>
-                            <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                <div className="font-mono text-xl font-extrabold text-slate-900">
-                                    {stats.archived_corpus}
-                                </div>
-                                <div className="text-[11px] font-medium text-slate-500">Arsip Korpus Alumni</div>
-                            </div>
-                            <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                <div className="font-mono text-xl font-extrabold text-violet-600">
-                                    {stats.ready_for_defense}
-                                </div>
-                                <div className="text-[11px] font-medium text-slate-500">Antrean Siap Sidang</div>
-                            </div>
-                            <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                <div className="font-mono text-xl font-extrabold text-emerald-600">
-                                    {stats.scheduled_defenses}
-                                </div>
-                                <div className="text-[11px] font-medium text-slate-500">Sidang Terjadwal</div>
-                            </div>
+                            <span>
+                                Arsip Alumni: <strong className="text-[#0B2545]">{stats.archived_corpus}</strong>
+                            </span>
+                            <span>
+                                Siap Sidang: <strong className="text-[#E27F2D]">{stats.ready_for_defense}</strong>
+                            </span>
+                            <span>
+                                Terjadwal: <strong className="text-[#005596]">{stats.scheduled_defenses}</strong>
+                            </span>
                         </div>
                     </div>
+                </div>
 
-                    {/* 1-Click Recruiter Demo Login Cards */}
-                    <section className="mt-10">
-                        <div className="mb-4 flex items-center justify-between">
-                            <h2 className="text-sm font-extrabold tracking-wider text-slate-500 uppercase">
-                                Instant 1-Click Demo Login (Tanpa Registrasi)
-                            </h2>
-                            <span className="text-xs text-slate-500">
-                                Bisa berpindah role kapan saja dari top-bar dashboard
-                            </span>
-                        </div>
+                {/* Main Two-Column Portal Layout */}
+                <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+                    <div className="grid gap-8 lg:grid-cols-12">
+                        {/* Left Column (5 cols): Institutional Sign-In & Role Access Directory */}
+                        <div className="space-y-6 lg:col-span-5">
+                            <div className="overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white">
+                                <div className="border-b border-[#D5DCE3] border-t-3 border-t-[#005596] px-5 py-4">
+                                    <h1 className="font-serif text-xl font-bold text-[#0B2545]">
+                                        Akses Portal Akademik
+                                    </h1>
+                                    <p className="mt-0.5 text-xs text-[#525D6A]">
+                                        Masuk sesuai peran akademik untuk mengakses modul bimbingan, evaluasi revisi, atau
+                                        alokasi sidang.
+                                    </p>
 
-                        <div className="grid gap-4 md:grid-cols-3">
-                            {demoAccounts.map((acc) => (
-                                <div
-                                    key={acc.role}
-                                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-400 hover:shadow-md"
-                                >
-                                    <div>
-                                        <span className="inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
-                                            {acc.badge}
-                                        </span>
-                                        <h3 className="mt-3 text-base font-extrabold text-slate-900">{acc.name}</h3>
-                                        <p className="font-mono text-xs text-slate-500">
-                                            {acc.identifier} • {acc.email}
-                                        </p>
-                                        <p className="mt-2.5 text-xs leading-relaxed text-slate-600">{acc.highlight}</p>
+                                    <div className="mt-4 flex border-b border-[#D5DCE3] text-xs font-semibold">
+                                        <button
+                                            type="button"
+                                            onClick={() => setLoginTab('quick')}
+                                            className={`cursor-pointer border-b-2 px-3 py-2 transition ${
+                                                loginTab === 'quick'
+                                                    ? 'border-[#E27F2D] text-[#0B2545]'
+                                                    : 'border-transparent text-[#525D6A] hover:text-[#181916]'
+                                            }`}
+                                        >
+                                            Simulasi Peran (1-Klik)
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setLoginTab('credentials')}
+                                            className={`cursor-pointer border-b-2 px-3 py-2 transition ${
+                                                loginTab === 'credentials'
+                                                    ? 'border-[#E27F2D] text-[#0B2545]'
+                                                    : 'border-transparent text-[#525D6A] hover:text-[#181916]'
+                                            }`}
+                                        >
+                                            Kredensial Email
+                                        </button>
                                     </div>
-
-                                    <button
-                                        type="button"
-                                        disabled={loadingRole !== null}
-                                        onClick={() => handleDemoLogin(acc.role, acc.email)}
-                                        className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-600 disabled:opacity-50"
-                                    >
-                                        {loadingRole === acc.role ? 'Membuka Workspace...' : `Masuk sebagai ${acc.badge}`}
-                                        <ArrowRight className="h-3.5 w-3.5" />
-                                    </button>
                                 </div>
-                            ))}
+
+                                {loginTab === 'quick' ? (
+                                    <div className="divide-y divide-[#E5E9EE]">
+                                        {demoAccounts.map((acc) => (
+                                            <div key={acc.role} className="p-4 transition hover:bg-[#F8FAFC]">
+                                                <div className="flex items-start justify-between gap-3">
+                                                    <div>
+                                                        <div className="flex items-center gap-2">
+                                                            <span className="rounded-[3px] bg-[#ECEFF3] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#0B2545] uppercase">
+                                                                {acc.badge}
+                                                            </span>
+                                                            <span className="font-mono text-[11px] text-[#525D6A]">
+                                                                {acc.identifier}
+                                                            </span>
+                                                        </div>
+                                                        <div className="mt-1.5 text-sm font-bold text-[#181916]">
+                                                            {acc.name}
+                                                        </div>
+                                                        <p className="mt-1 text-xs leading-relaxed text-[#525D6A]">
+                                                            {acc.highlight}
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div className="mt-3 flex items-center justify-between">
+                                                    <span className="font-mono text-[11px] text-[#525D6A]">
+                                                        {acc.email}
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        disabled={loadingRole !== null}
+                                                        onClick={() => handleDemoLogin(acc.role, acc.email)}
+                                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] bg-[#005596] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0B2545] disabled:opacity-50"
+                                                    >
+                                                        {loadingRole === acc.role ? 'Memuat...' : 'Buka Sesi'}
+                                                        <ArrowRight className="h-3.5 w-3.5" />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <form onSubmit={submitManualLogin} className="space-y-3.5 p-5">
+                                        <div>
+                                            <label className="block text-xs font-semibold text-[#181916]">
+                                                Email Institusi
+                                            </label>
+                                            <input
+                                                type="email"
+                                                required
+                                                value={loginForm.data.email}
+                                                onChange={(e) => loginForm.setData('email', e.target.value)}
+                                                className="mt-1 w-full rounded-[5px] border border-[#C5CED8] bg-white px-3 py-2 text-xs text-[#181916] focus:border-[#005596] focus:outline-none"
+                                            />
+                                            {loginForm.errors.email && (
+                                                <p className="mt-1 text-xs text-[#991B1B]">{loginForm.errors.email}</p>
+                                            )}
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-xs font-semibold text-[#181916]">
+                                                Kata Sandi <span className="font-normal text-[#525D6A]">(demo: password123)</span>
+                                            </label>
+                                            <input
+                                                type="password"
+                                                required
+                                                value={loginForm.data.password}
+                                                onChange={(e) => loginForm.setData('password', e.target.value)}
+                                                className="mt-1 w-full rounded-[5px] border border-[#C5CED8] bg-white px-3 py-2 text-xs text-[#181916] focus:border-[#005596] focus:outline-none"
+                                            />
+                                        </div>
+
+                                        <button
+                                            type="submit"
+                                            disabled={loginForm.processing}
+                                            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[5px] bg-[#005596] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B2545]"
+                                        >
+                                            <Lock className="h-3.5 w-3.5" />
+                                            Masuk Portal
+                                        </button>
+                                    </form>
+                                )}
+                            </div>
+
+                            {/* Technical Specification Ledger (Replaces AI-slop feature cards) */}
+                            <div className="rounded-[6px] border border-[#D5DCE3] bg-white p-5">
+                                <h2 className="font-serif text-base font-bold text-[#0B2545]">
+                                    Spesifikasi Teknis Sistem
+                                </h2>
+                                <dl className="mt-3 divide-y divide-[#ECEFF3] text-xs">
+                                    <div className="py-2.5">
+                                        <dt className="font-mono text-[11px] font-semibold text-[#005596]">
+                                            01 / DETEKSI KEMIRIPAN KORPUS
+                                        </dt>
+                                        <dd className="mt-0.5 leading-relaxed text-[#525D6A]">
+                                            Vektorisasi TF-IDF Cosine Similarity &amp; Bigram Jaccard dengan filter
+                                            stopword akademik untuk memeriksa duplikasi topik terhadap arsip alumni.
+                                        </dd>
+                                    </div>
+                                    <div className="py-2.5">
+                                        <dt className="font-mono text-[11px] font-semibold text-[#005596]">
+                                            02 / CONSTRAINT-SATISFACTION SCHEDULER
+                                        </dt>
+                                        <dd className="mt-0.5 leading-relaxed text-[#525D6A]">
+                                            Penjadwalan sidang atomik bebas bentrok yang memvalidasi slot Pembimbing, 2
+                                            Penguji sesuai bidang riset, dan ketersediaan ruangan.
+                                        </dd>
+                                    </div>
+                                    <div className="py-2.5">
+                                        <dt className="font-mono text-[11px] font-semibold text-[#005596]">
+                                            03 / VERSIONING &amp; LCS LINE DIFF
+                                        </dt>
+                                        <dd className="mt-0.5 leading-relaxed text-[#525D6A]">
+                                            Perbandingan baris perubahan antar-versi draft Bab 1–5 berbasis Longest Common
+                                            Subsequence (LCS) beserta catatan evaluasi dosen.
+                                        </dd>
+                                    </div>
+                                    <div className="pt-2.5">
+                                        <dt className="font-mono text-[11px] font-semibold text-[#005596]">
+                                            04 / STATE MACHINE &amp; AUDIT LOG
+                                        </dt>
+                                        <dd className="mt-0.5 leading-relaxed text-[#525D6A]">
+                                            Validasi transisi siklus status skripsi berbasis PHP Backed Enum dengan jejak
+                                            audit yang tidak dapat diubah.
+                                        </dd>
+                                    </div>
+                                </dl>
+                            </div>
                         </div>
-                    </section>
 
-                    {/* Engineering Highlights + Live Interactive Similarity Sandbox */}
-                    <section className="mt-12 grid gap-8 lg:grid-cols-12">
-                        <div className="space-y-4 lg:col-span-5">
-                            <h2 className="text-lg font-extrabold text-slate-900">
-                                Arsitektur Software Engineering di Balik ThesisFlow
-                            </h2>
-
-                            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                                <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                                    <Sparkles className="h-4 w-4 text-indigo-600" />
-                                    1. Hybrid TF-IDF & Bigram Topic Similarity
-                                </div>
-                                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                                    Menghapus stopword akademik generik, melakukan stemming ringan Bahasa Indonesia, dan
-                                    menghitung Cosine Similarity + Bigram Jaccard terhadap arsip alumni untuk mencegah duplikasi topik.
-                                </p>
-                            </div>
-
-                            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                                <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                                    <CalendarClock className="h-4 w-4 text-cyan-600" />
-                                    2. Constraint-Satisfaction Defense Auto-Scheduler
-                                </div>
-                                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                                    Menyelesaikan pencocokan multi-constraint (ketersediaan hari/jam Pembimbing, 2 Dosen Penguji
-                                    sesuai spesialisasi & pemerataan beban kerja, serta kapasitas ruangan) dalam transaksi atomik.
-                                </p>
-                            </div>
-
-                            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                                <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                                    <FileDiff className="h-4 w-4 text-emerald-600" />
-                                    3. LCS Chapter Versioning & Line Diff Engine
-                                </div>
-                                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                                    Algoritma Longest Common Subsequence (LCS) membandingkan antar versi draft Bab 1–5 sehingga
-                                    dosen pembimbing melihat tepat baris yang ditambah/dihapus mahasiswa.
-                                </p>
-                            </div>
-
-                            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                                <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                                    <GitBranch className="h-4 w-4 text-violet-600" />
-                                    4. Strict State Machine & Immutable Audit Trail
-                                </div>
-                                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                                    Setiap perpindahan status skripsi divalidasi oleh PHP Backed Enum State Machine dan tercatat
-                                    permanen pada tabel <code className="font-mono">thesis_activity_logs</code>.
-                                </p>
-                            </div>
-                        </div>
-
+                        {/* Right Column (7 cols): Live Public Corpus Similarity Check */}
                         <div className="lg:col-span-7">
                             <TopicSimilarityCopilot />
                         </div>
-                    </section>
+                    </div>
                 </main>
 
-                <footer className="mt-12 border-t border-slate-200 bg-white py-6">
-                    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:px-6 lg:px-8">
-                        <div className="flex items-center gap-1.5">
-                            <ShieldCheck className="h-4 w-4 text-indigo-600" />
-                            <span>ThesisFlow — Modern Laravel 13 + Inertia React + TypeScript Portfolio Project</span>
-                        </div>
-                        <span>Computer Science Campus Ecosystem</span>
+                <footer className="mt-12 border-t border-[#D5DCE3] bg-white py-4">
+                    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-[11px] text-[#525D6A] sm:px-6 lg:px-8">
+                        <span>ThesisFlow • School of Computer Science Academic Workflow</span>
+                        <span className="font-mono">Laravel 13 · Inertia React · TypeScript</span>
                     </div>
                 </footer>
             </div>

@@ -1,17 +1,6 @@
 import React, { useState } from 'react';
 import { router } from '@inertiajs/react';
-import {
-    AlertTriangle,
-    Archive,
-    CalendarClock,
-    Check,
-    Cpu,
-    Layers,
-    RotateCcw,
-    ShieldCheck,
-    Sparkles,
-    Users,
-} from 'lucide-react';
+import { AlertTriangle, Calendar, Check, RotateCcw } from 'lucide-react';
 import { ArchivedThesisData, GlobalMetrics, LecturerSummary, ThesisData } from '@/types/thesis';
 import { SimilarityScoreBadge, ThesisStatusBadge } from './StatusBadge';
 import TopicSimilarityCopilot from './TopicSimilarityCopilot';
@@ -91,59 +80,75 @@ export default function CoordinatorWorkspace({
 
     return (
         <div className="space-y-6">
-            {/* Executive Back-Office KPI Strip */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                    <div className="text-[11px] font-semibold text-slate-500">Total Proyek Aktif</div>
-                    <div className="mt-1 font-mono text-2xl font-extrabold text-slate-900">
+            {/* Unified Executive Academic Ledger Strip */}
+            <div className="grid grid-cols-2 divide-x divide-y divide-[#D5DCE3] overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
+                <div className="p-4">
+                    <div className="font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        Total Skripsi
+                    </div>
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#0B2545]">
                         {globalMetrics.total_projects}
                     </div>
                 </div>
-                <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 shadow-xs">
-                    <div className="text-[11px] font-semibold text-amber-800">Proposal Menunggu</div>
-                    <div className="mt-1 font-mono text-2xl font-extrabold text-amber-900">
+                <div className="p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        <span className="h-2 w-2 rounded-[1px] bg-[#E27F2D]" />
+                        Usulan Baru
+                    </div>
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#181916]">
                         {globalMetrics.proposed_count}
                     </div>
                 </div>
-                <div className="rounded-2xl border border-rose-200 bg-rose-50/50 p-4 shadow-xs">
-                    <div className="text-[11px] font-semibold text-rose-800">Alert Duplikasi (&ge;50%)</div>
-                    <div className="mt-1 font-mono text-2xl font-extrabold text-rose-700">
+                <div className="p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        <span className="h-2 w-2 rounded-[1px] bg-[#C93B2B]" />
+                        Indikasi Duplikat
+                    </div>
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#991B1B]">
                         {globalMetrics.high_similarity_alerts}
                     </div>
                 </div>
-                <div className="rounded-2xl border border-violet-200 bg-violet-50/50 p-4 shadow-xs">
-                    <div className="text-[11px] font-semibold text-violet-800">Antrean Siap Sidang</div>
-                    <div className="mt-1 font-mono text-2xl font-extrabold text-violet-900">
+                <div className="p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        <span className="h-2 w-2 rounded-[1px] bg-[#005596]" />
+                        Antrean Sidang
+                    </div>
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#181916]">
                         {globalMetrics.ready_defense_count}
                     </div>
                 </div>
-                <div className="rounded-2xl border border-cyan-200 bg-cyan-50/50 p-4 shadow-xs">
-                    <div className="text-[11px] font-semibold text-cyan-800">Sidang Terjadwal</div>
-                    <div className="mt-1 font-mono text-2xl font-extrabold text-cyan-900">
+                <div className="p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        <span className="h-2 w-2 rounded-[1px] bg-[#008ED6]" />
+                        Sidang Terjadwal
+                    </div>
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#181916]">
                         {globalMetrics.scheduled_count}
                     </div>
                 </div>
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-xs">
-                    <div className="text-[11px] font-semibold text-emerald-800">Lulus Sidang</div>
-                    <div className="mt-1 font-mono text-2xl font-extrabold text-emerald-900">
+                <div className="p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        <span className="h-2 w-2 rounded-[1px] bg-[#1F7A4C]" />
+                        Selesai / Lulus
+                    </div>
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#181916]">
                         {globalMetrics.completed_count}
                     </div>
                 </div>
             </div>
 
-            {/* Constraint-Satisfaction Auto-Scheduler Action Banner */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-5 text-white shadow-sm">
-                <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-300 ring-1 ring-indigo-400/30">
-                        <Cpu className="h-3.5 w-3.5" />
-                        Constraint-Satisfaction Defense Solver
+            {/* Institutional Operations Bar for Batch Conflict-Free Scheduling */}
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#D5DCE3] border-l-4 border-l-[#E27F2D] bg-white px-5 py-4">
+                <div className="space-y-0.5">
+                    <div className="font-mono text-[10px] font-semibold tracking-wider text-[#005596] uppercase">
+                        MESIN PENJADWALAN SIDANG OTOMATIS • CONSTRAINT-SATISFACTION SOLVER
                     </div>
-                    <h3 className="text-base font-bold">
-                        Conflict-Free Auto-Scheduler Sidang Skripsi ({readyForDefense.length} Mahasiswa dalam Antrean)
+                    <h3 className="font-serif text-base font-bold text-[#0B2545]">
+                        Alokasi Jadwal &amp; Penguji Bebas Bentrok ({readyForDefense.length} Mahasiswa Siap Sidang)
                     </h3>
-                    <p className="max-w-2xl text-xs text-slate-300">
-                        Mencocokkan otomatis ketersediaan slot Dosen Pembimbing + 2 Dosen Penguji sesuai bidang keahlian
-                        + kapasitas Ruangan Kampus dengan jaminan 0 bentrok jadwal (`DB::transaction` + row locking).
+                    <p className="max-w-2xl text-xs text-[#525D6A]">
+                        Menetapkan ruangan, slot waktu 90 menit, dan 2 Dosen Penguji sesuai bidang keahlian tanpa irisan
+                        jadwal terhadap Pembimbing maupun sidang lainnya.
                     </p>
                 </div>
 
@@ -151,161 +156,159 @@ export default function CoordinatorWorkspace({
                     type="button"
                     disabled={readyForDefense.length === 0 || processingKey === 'batch'}
                     onClick={runBatchSchedule}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-[5px] bg-[#E27F2D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#CC6E20] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                    <CalendarClock className="h-4 w-4" />
+                    <Calendar className="h-3.5 w-3.5" />
                     {processingKey === 'batch'
-                        ? 'Menjalankan Solver...'
-                        : `Auto-Schedule Semua (${readyForDefense.length} Sidang)`}
+                        ? 'Memproses Penjadwalan...'
+                        : `Jadwalkan Semua Antrean (${readyForDefense.length})`}
                 </button>
             </div>
 
-            {/* Navigation Tabs */}
-            <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+            {/* Clean Underline Tab Bar */}
+            <div className="flex flex-wrap gap-6 border-b border-[#D5DCE3] text-xs font-semibold">
                 <button
                     type="button"
                     onClick={() => setActiveTab('proposals')}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                    className={`cursor-pointer border-b-2 pb-2.5 transition ${
                         activeTab === 'proposals'
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-white text-slate-600 hover:bg-slate-100'
+                            ? 'border-[#E27F2D] text-[#0B2545]'
+                            : 'border-transparent text-[#525D6A] hover:text-[#181916]'
                     }`}
                 >
-                    <Sparkles className="h-4 w-4" />
-                    Evaluasi Proposal & Alokasi ({proposedTheses.length})
+                    Verifikasi Proposal &amp; Pembimbing ({proposedTheses.length})
                 </button>
                 <button
                     type="button"
                     onClick={() => setActiveTab('scheduler')}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                    className={`cursor-pointer border-b-2 pb-2.5 transition ${
                         activeTab === 'scheduler'
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-white text-slate-600 hover:bg-slate-100'
+                            ? 'border-[#E27F2D] text-[#0B2545]'
+                            : 'border-transparent text-[#525D6A] hover:text-[#181916]'
                     }`}
                 >
-                    <CalendarClock className="h-4 w-4" />
-                    Penjadwalan Sidang ({readyForDefense.length} Antrean • {scheduledOrCompleted.length} Terjadwal)
+                    Jadwal Sidang ({readyForDefense.length} Antrean · {scheduledOrCompleted.length} Terdaftar)
                 </button>
                 <button
                     type="button"
                     onClick={() => setActiveTab('directory')}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                    className={`cursor-pointer border-b-2 pb-2.5 transition ${
                         activeTab === 'directory'
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-white text-slate-600 hover:bg-slate-100'
+                            ? 'border-[#E27F2D] text-[#0B2545]'
+                            : 'border-transparent text-[#525D6A] hover:text-[#181916]'
                     }`}
                 >
-                    <Users className="h-4 w-4" />
-                    Kuota Dosen & Semua Skripsi ({allTheses.length})
+                    Beban Bimbingan &amp; Direktori ({allTheses.length})
                 </button>
                 <button
                     type="button"
                     onClick={() => setActiveTab('archives')}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                    className={`cursor-pointer border-b-2 pb-2.5 transition ${
                         activeTab === 'archives'
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-white text-slate-600 hover:bg-slate-100'
+                            ? 'border-[#E27F2D] text-[#0B2545]'
+                            : 'border-transparent text-[#525D6A] hover:text-[#181916]'
                     }`}
                 >
-                    <Archive className="h-4 w-4" />
-                    Korpus Arsip Alumni & Uji Kemiripan ({archivedTheses.length})
+                    Arsip Skripsi Alumni ({archivedTheses.length})
                 </button>
             </div>
 
-            {/* Tab 1: Proposal Approval & Supervisor Allocation */}
+            {/* Tab 1: Proposals */}
             {activeTab === 'proposals' && (
                 <div className="space-y-4">
                     {proposedTheses.length === 0 ? (
-                        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-                            <p className="text-sm font-semibold text-slate-700">
-                                Semua pengajuan proposal telah diproses!
+                        <div className="rounded-[6px] border border-dashed border-[#C5CED8] bg-white p-8 text-center">
+                            <p className="text-xs font-semibold text-[#181916]">
+                                Tidak ada usulan proposal yang menunggu keputusan.
                             </p>
-                            <p className="mt-1 text-xs text-slate-500">
-                                Gunakan tombol "Reset Demo" di kanan atas bila ingin menguji ulang skenario persetujuan proposal.
+                            <p className="mt-1 text-xs text-[#525D6A]">
+                                Klik tombol "Reset Data" pada bilah navigasi atas apabila ingin mengulang simulasi
+                                evaluasi proposal.
                             </p>
                         </div>
                     ) : (
                         proposedTheses.map((proposal) => (
                             <div
                                 key={proposal.id}
-                                className={`rounded-2xl border bg-white p-5 shadow-xs ${
-                                    proposal.similarity_score >= 60 ? 'border-rose-300' : 'border-slate-200'
+                                className={`rounded-[6px] border bg-white p-5 ${
+                                    proposal.similarity_score >= 60
+                                        ? 'border-[#C93B2B]/50 border-l-4 border-l-[#C93B2B]'
+                                        : 'border-[#D5DCE3] border-l-4 border-l-[#005596]'
                                 }`}
                             >
-                                <div className="flex flex-wrap items-start justify-between gap-4">
-                                    <div className="max-w-3xl space-y-2">
+                                <div className="grid gap-5 lg:grid-cols-12">
+                                    <div className="space-y-2 lg:col-span-8">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <span className="font-mono text-xs font-bold text-indigo-700">
-                                                {proposal.student.name} ({proposal.student.identifier})
+                                            <span className="font-mono text-xs font-semibold text-[#005596]">
+                                                {proposal.student.name} · NIM {proposal.student.identifier}
                                             </span>
-                                            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                                            <span className="rounded-[4px] border border-[#D5DCE3] bg-[#F4F6F8] px-2 py-0.5 text-[11px] font-medium text-[#525D6A]">
                                                 {proposal.research_field}
                                             </span>
                                             <SimilarityScoreBadge score={proposal.similarity_score} />
                                         </div>
-                                        <h4 className="text-base font-bold text-slate-900">{proposal.title}</h4>
-                                        <p className="text-xs leading-relaxed text-slate-600">{proposal.abstract}</p>
+
+                                        <h4 className="font-serif text-base font-bold text-[#0B2545]">
+                                            {proposal.title}
+                                        </h4>
+                                        <p className="text-xs leading-relaxed text-[#525D6A]">{proposal.abstract}</p>
 
                                         {proposal.most_similar_archive_title && proposal.similarity_score >= 35 && (
-                                            <div
-                                                className={`mt-2 flex items-start gap-2 rounded-xl border p-3 text-xs ${
-                                                    proposal.similarity_score >= 60
-                                                        ? 'border-rose-200 bg-rose-50 text-rose-900'
-                                                        : 'border-amber-200 bg-amber-50 text-amber-900'
-                                                }`}
-                                            >
-                                                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                                            <div className="mt-2 flex items-start gap-2 rounded-[4px] border border-[#C93B2B]/25 bg-[#FDF6F5] px-3 py-2 text-xs text-[#7F1D1D]">
+                                                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C93B2B]" />
                                                 <div>
-                                                    <strong>Terdeteksi Mirip dengan Arsip:</strong> "
+                                                    <strong>Kemiripan Korpus Terdeteksi:</strong> "
                                                     {proposal.most_similar_archive_title}"
                                                 </div>
                                             </div>
                                         )}
                                     </div>
 
-                                    <div className="w-full space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:w-80">
-                                        <label className="block text-xs font-bold text-slate-700">
-                                            Pilih Dosen Pembimbing
-                                        </label>
-                                        <select
-                                            value={selectedSupervisors[proposal.id] ?? ''}
-                                            onChange={(e) =>
-                                                setSelectedSupervisors((prev) => ({
-                                                    ...prev,
-                                                    [proposal.id]: Number(e.target.value),
-                                                }))
-                                            }
-                                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900"
-                                        >
-                                            {lecturers.map((lec) => {
-                                                const match = lec.specialization === proposal.research_field;
-                                                return (
-                                                    <option key={lec.id} value={lec.id}>
-                                                        {match ? '★ ' : ''}
-                                                        {lec.name} ({lec.active_count}/{lec.max_supervisees})
-                                                    </option>
-                                                );
-                                            })}
-                                        </select>
+                                    <div className="flex flex-col justify-between rounded-[5px] border border-[#D5DCE3] bg-[#F8FAFC] p-4 lg:col-span-4">
+                                        <div>
+                                            <label className="block text-xs font-bold text-[#0B2545]">
+                                                Penetapan Dosen Pembimbing
+                                            </label>
+                                            <select
+                                                value={selectedSupervisors[proposal.id] ?? ''}
+                                                onChange={(e) =>
+                                                    setSelectedSupervisors((prev) => ({
+                                                        ...prev,
+                                                        [proposal.id]: Number(e.target.value),
+                                                    }))
+                                                }
+                                                className="mt-1.5 w-full rounded-[5px] border border-[#C5CED8] bg-white px-2.5 py-2 text-xs text-[#181916]"
+                                            >
+                                                {lecturers.map((lec) => {
+                                                    const match = lec.specialization === proposal.research_field;
+                                                    return (
+                                                        <option key={lec.id} value={lec.id}>
+                                                            {match ? '[Sesuai Bidang] ' : ''}
+                                                            {lec.name} ({lec.active_count}/{lec.max_supervisees})
+                                                        </option>
+                                                    );
+                                                })}
+                                            </select>
+                                        </div>
 
-                                        <div className="flex gap-2">
+                                        <div className="mt-4 flex gap-2">
                                             <button
                                                 type="button"
                                                 disabled={processingKey === `assign-${proposal.id}`}
                                                 onClick={() => handleAssign(proposal.id, 'request_revision')}
-                                                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl border border-rose-300 bg-white px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                                                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-[5px] border border-[#C93B2B]/40 bg-white px-3 py-1.5 text-xs font-semibold text-[#991B1B] hover:bg-[#FDF3F2]"
                                             >
                                                 <RotateCcw className="h-3.5 w-3.5" />
-                                                Tolak / Revisi
+                                                Revisi Topik
                                             </button>
                                             <button
                                                 type="button"
                                                 disabled={processingKey === `assign-${proposal.id}`}
                                                 onClick={() => handleAssign(proposal.id, 'approve')}
-                                                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                                                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-[5px] bg-[#005596] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B2545]"
                                             >
                                                 <Check className="h-3.5 w-3.5" />
-                                                ACC & Assign
+                                                Setujui
                                             </button>
                                         </div>
                                     </div>
@@ -316,35 +319,36 @@ export default function CoordinatorWorkspace({
                 </div>
             )}
 
-            {/* Tab 2: Conflict-Free Defense Scheduler */}
+            {/* Tab 2: Defense Scheduler */}
             {activeTab === 'scheduler' && (
                 <div className="space-y-6">
-                    {/* Queue waiting for scheduling */}
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                        <h3 className="text-sm font-bold text-slate-900">
-                            Antrean Mahasiswa Siap Sidang ({readyForDefense.length})
-                        </h3>
+                    <div className="overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white">
+                        <div className="border-b border-[#D5DCE3] bg-[#F8FAFC] px-5 py-3">
+                            <h3 className="font-serif text-sm font-bold text-[#0B2545]">
+                                Antrean Mahasiswa Siap Sidang ({readyForDefense.length})
+                            </h3>
+                        </div>
                         {readyForDefense.length === 0 ? (
-                            <p className="mt-2 text-xs text-slate-500">
-                                Tidak ada antrean tertunda — seluruh mahasiswa siap sidang telah memperoleh jadwal!
+                            <p className="p-5 text-xs text-[#525D6A]">
+                                Seluruh mahasiswa berstatus Siap Sidang telah terjadwal.
                             </p>
                         ) : (
-                            <div className="mt-3 divide-y divide-slate-100">
+                            <div className="divide-y divide-[#ECEFF3] px-5">
                                 {readyForDefense.map((item) => (
                                     <div
                                         key={item.id}
                                         className="flex flex-wrap items-center justify-between gap-4 py-3.5"
                                     >
                                         <div>
-                                            <div className="text-sm font-bold text-slate-900">
+                                            <div className="text-sm font-bold text-[#0B2545]">
                                                 {item.student.name}{' '}
-                                                <span className="font-mono text-xs font-normal text-slate-500">
-                                                    ({item.student.identifier})
+                                                <span className="font-mono text-xs font-normal text-[#525D6A]">
+                                                    (NIM {item.student.identifier})
                                                 </span>
                                             </div>
-                                            <div className="text-xs text-slate-700">{item.title}</div>
-                                            <div className="mt-1 text-[11px] text-slate-500">
-                                                Pembimbing: <strong>{item.supervisor?.name}</strong> • Bidang:{' '}
+                                            <div className="font-serif text-xs text-[#181916]">{item.title}</div>
+                                            <div className="mt-1 text-[11px] text-[#525D6A]">
+                                                Pembimbing: <strong>{item.supervisor?.name}</strong> ·{' '}
                                                 {item.research_field}
                                             </div>
                                         </div>
@@ -353,12 +357,11 @@ export default function CoordinatorWorkspace({
                                             type="button"
                                             disabled={processingKey === `sched-${item.id}`}
                                             onClick={() => runSingleSchedule(item.id)}
-                                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50"
+                                            className="cursor-pointer rounded-[5px] bg-[#005596] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0B2545] disabled:opacity-50"
                                         >
-                                            <CalendarClock className="h-4 w-4" />
                                             {processingKey === `sched-${item.id}`
-                                                ? 'Mencari Slot...'
-                                                : 'Auto-Plot Jadwal & Penguji'}
+                                                ? 'Menjadwalkan...'
+                                                : 'Tetapkan Jadwal Otomatis'}
                                         </button>
                                     </div>
                                 ))}
@@ -366,87 +369,105 @@ export default function CoordinatorWorkspace({
                         )}
                     </div>
 
-                    {/* Master Schedule Table */}
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                        <h3 className="text-sm font-bold text-slate-900">
-                            Master Jadwal Sidang Terverifikasi Bebas Bentrok ({scheduledOrCompleted.length})
-                        </h3>
-                        <div className="mt-4 space-y-3">
-                            {scheduledOrCompleted.map((item) => {
-                                const s = item.defense_schedule!;
-                                return (
-                                    <div
-                                        key={item.id}
-                                        className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-xs"
-                                    >
-                                        <div className="flex flex-wrap items-center justify-between gap-2">
-                                            <div className="font-bold text-slate-900">
-                                                {item.student.name} ({item.student.identifier}) —{' '}
-                                                <span className="text-indigo-700">{item.title}</span>
-                                            </div>
-                                            <ThesisStatusBadge status={item.status} label={item.status_label} />
-                                        </div>
-
-                                        <div className="mt-2.5 grid gap-2 text-slate-700 sm:grid-cols-4">
-                                            <div>
-                                                <span className="text-slate-400">Waktu:</span>{' '}
-                                                <strong className="font-mono">
-                                                    {s.scheduled_date} ({s.start_time}–{s.end_time})
-                                                </strong>
-                                            </div>
-                                            <div>
-                                                <span className="text-slate-400">Ruangan:</span>{' '}
-                                                <strong>
-                                                    {s.room.code} ({s.room.campus})
-                                                </strong>
-                                            </div>
-                                            <div>
-                                                <span className="text-slate-400">Pembimbing:</span>{' '}
-                                                <strong>{s.supervisor_name}</strong>
-                                            </div>
-                                            <div>
-                                                <span className="text-slate-400">Penguji 1 & 2:</span>{' '}
-                                                <strong>
-                                                    {s.examiner_1_name} & {s.examiner_2_name}
-                                                </strong>
-                                            </div>
-                                        </div>
-
-                                        {s.scheduler_notes && (
-                                            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-800">
-                                                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                                                {s.scheduler_notes}
-                                            </div>
-                                        )}
-                                    </div>
-                                );
-                            })}
+                    <div className="overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white">
+                        <div className="border-b border-[#D5DCE3] bg-[#F8FAFC] px-5 py-3">
+                            <h3 className="font-serif text-sm font-bold text-[#0B2545]">
+                                Daftar Sidang Terjadwal &amp; Selesai ({scheduledOrCompleted.length})
+                            </h3>
+                        </div>
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs">
+                                <thead className="border-b border-[#D5DCE3] bg-[#FAFBFD] font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                                    <tr>
+                                        <th className="px-5 py-2.5">Mahasiswa &amp; Skripsi</th>
+                                        <th className="px-5 py-2.5">Waktu &amp; Ruang</th>
+                                        <th className="px-5 py-2.5">Pembimbing &amp; Penguji</th>
+                                        <th className="px-5 py-2.5">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-[#ECEFF3]">
+                                    {scheduledOrCompleted.map((item) => {
+                                        const s = item.defense_schedule!;
+                                        return (
+                                            <tr key={item.id}>
+                                                <td className="max-w-sm px-5 py-3.5 align-top">
+                                                    <div className="font-bold text-[#0B2545]">
+                                                        {item.student.name}{' '}
+                                                        <span className="font-mono font-normal text-[#525D6A]">
+                                                            ({item.student.identifier})
+                                                        </span>
+                                                    </div>
+                                                    <div className="mt-0.5 font-serif text-[#181916]">{item.title}</div>
+                                                    {s.scheduler_notes && (
+                                                        <div className="mt-1 font-mono text-[10px] text-[#165B37]">
+                                                            ✓ {s.scheduler_notes}
+                                                        </div>
+                                                    )}
+                                                </td>
+                                                <td className="px-5 py-3.5 align-top font-mono whitespace-nowrap">
+                                                    <div className="font-semibold text-[#181916]">
+                                                        {s.scheduled_date}
+                                                    </div>
+                                                    <div className="text-[#525D6A]">
+                                                        {s.start_time}–{s.end_time} WIB
+                                                    </div>
+                                                    <div className="mt-0.5 text-[11px] font-sans font-semibold text-[#005596]">
+                                                        {s.room.code} · {s.room.campus}
+                                                    </div>
+                                                </td>
+                                                <td className="px-5 py-3.5 align-top text-[11px] leading-relaxed">
+                                                    <div>
+                                                        <span className="text-[#525D6A]">Pembimbing:</span>{' '}
+                                                        <strong>{s.supervisor_name}</strong>
+                                                    </div>
+                                                    <div>
+                                                        <span className="text-[#525D6A]">Penguji 1:</span>{' '}
+                                                        {s.examiner_1_name}
+                                                    </div>
+                                                    <div>
+                                                        <span className="text-[#525D6A]">Penguji 2:</span>{' '}
+                                                        {s.examiner_2_name}
+                                                    </div>
+                                                </td>
+                                                <td className="px-5 py-3.5 align-top whitespace-nowrap">
+                                                    <ThesisStatusBadge status={item.status} label={item.status_label} />
+                                                    {s.grade_letter && (
+                                                        <div className="mt-1.5 font-mono text-xs font-bold text-[#165B37]">
+                                                            Nilai: {s.final_score} ({s.grade_letter})
+                                                        </div>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Tab 3: Lecturer Workload & All Theses */}
+            {/* Tab 3: Directory & Lecturer Quota */}
             {activeTab === 'directory' && (
                 <div className="space-y-6">
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                         {lecturers.map((lec) => {
                             const pct = Math.min(100, Math.round((lec.active_count / lec.max_supervisees) * 100));
                             return (
-                                <div key={lec.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                                    <div className="truncate text-xs font-bold text-slate-900">{lec.name}</div>
-                                    <div className="mt-0.5 truncate text-[11px] text-slate-500">
+                                <div key={lec.id} className="rounded-[6px] border border-[#D5DCE3] bg-white p-4">
+                                    <div className="truncate text-xs font-bold text-[#0B2545]">{lec.name}</div>
+                                    <div className="mt-0.5 truncate text-[11px] text-[#525D6A]">
                                         {lec.specialization}
                                     </div>
                                     <div className="mt-3 flex items-center justify-between font-mono text-xs">
-                                        <span className="text-slate-500">Kuota Aktif</span>
-                                        <span className="font-bold text-indigo-700">
+                                        <span className="text-[11px] text-[#525D6A]">Kuota Aktif</span>
+                                        <span className="font-bold text-[#005596]">
                                             {lec.active_count}/{lec.max_supervisees}
                                         </span>
                                     </div>
-                                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-[2px] bg-[#ECEFF3]">
                                         <div
-                                            className="h-full rounded-full bg-indigo-600"
+                                            className="h-full bg-[#005596]"
                                             style={{ width: `${pct}%` }}
                                         />
                                     </div>
@@ -455,46 +476,47 @@ export default function CoordinatorWorkspace({
                         })}
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                        <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                            <Layers className="h-4 w-4 text-indigo-600" />
-                            Direktori Lengkap Skripsi Mahasiswa
-                        </h3>
-                        <div className="mt-4 overflow-x-auto">
+                    <div className="overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white">
+                        <div className="border-b border-[#D5DCE3] bg-[#F8FAFC] px-5 py-3">
+                            <h3 className="font-serif text-sm font-bold text-[#0B2545]">
+                                Direktori Skripsi Program Studi Computer Science
+                            </h3>
+                        </div>
+                        <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
-                                <thead className="border-b border-slate-200 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                                <thead className="border-b border-[#D5DCE3] bg-[#FAFBFD] font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
                                     <tr>
-                                        <th className="pb-2.5">Mahasiswa</th>
-                                        <th className="pb-2.5">Judul & Bidang</th>
-                                        <th className="pb-2.5">Pembimbing</th>
-                                        <th className="pb-2.5">Kemiripan</th>
-                                        <th className="pb-2.5">Status</th>
+                                        <th className="px-5 py-2.5">Mahasiswa</th>
+                                        <th className="px-5 py-2.5">Judul &amp; Peminatan</th>
+                                        <th className="px-5 py-2.5">Dosen Pembimbing</th>
+                                        <th className="px-5 py-2.5">Indeks Kemiripan</th>
+                                        <th className="px-5 py-2.5">Status</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-[#ECEFF3]">
                                     {allTheses.map((t) => (
                                         <tr key={t.id}>
-                                            <td className="py-3 pr-3">
-                                                <div className="font-bold text-slate-900">{t.student.name}</div>
-                                                <div className="font-mono text-[11px] text-slate-500">
-                                                    {t.student.identifier}
+                                            <td className="px-5 py-3 align-top whitespace-nowrap">
+                                                <div className="font-bold text-[#0B2545]">{t.student.name}</div>
+                                                <div className="font-mono text-[11px] text-[#525D6A]">
+                                                    NIM {t.student.identifier}
                                                 </div>
                                             </td>
-                                            <td className="max-w-md py-3 pr-3">
-                                                <div className="font-semibold text-slate-900">{t.title}</div>
-                                                <div className="text-[11px] text-slate-500">
-                                                    {t.research_field} • Bab {t.current_chapter}/5
+                                            <td className="max-w-md px-5 py-3 align-top">
+                                                <div className="font-serif font-semibold text-[#181916]">{t.title}</div>
+                                                <div className="mt-0.5 text-[11px] text-[#525D6A]">
+                                                    {t.research_field} · Bab {t.current_chapter}/5
                                                 </div>
                                             </td>
-                                            <td className="py-3 pr-3 text-slate-700">
+                                            <td className="px-5 py-3 align-top text-[#181916]">
                                                 {t.supervisor?.name ?? (
-                                                    <span className="text-amber-600">Belum dialokasikan</span>
+                                                    <span className="text-[#9A4D0C]">Belum ditetapkan</span>
                                                 )}
                                             </td>
-                                            <td className="py-3 pr-3">
+                                            <td className="px-5 py-3 align-top whitespace-nowrap">
                                                 <SimilarityScoreBadge score={t.similarity_score} />
                                             </td>
-                                            <td className="py-3">
+                                            <td className="px-5 py-3 align-top whitespace-nowrap">
                                                 <ThesisStatusBadge status={t.status} label={t.status_label} />
                                             </td>
                                         </tr>
@@ -506,41 +528,43 @@ export default function CoordinatorWorkspace({
                 </div>
             )}
 
-            {/* Tab 4: Historical Alumni Archive & Interactive Similarity Sandbox */}
+            {/* Tab 4: Alumni Repository */}
             {activeTab === 'archives' && (
                 <div className="grid gap-6 lg:grid-cols-12">
                     <div className="lg:col-span-6">
                         <TopicSimilarityCopilot />
                     </div>
                     <div className="space-y-3 lg:col-span-6">
-                        <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                        <div className="font-mono text-[11px] font-semibold tracking-wider text-[#525D6A] uppercase">
                             Repositori Skripsi Alumni Terindeks ({archivedTheses.length})
-                        </h3>
-                        {archivedTheses.map((arch) => (
-                            <div key={arch.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                                <div className="flex items-center justify-between text-[11px] text-slate-500">
-                                    <span className="font-semibold text-indigo-700">{arch.research_field}</span>
-                                    <span className="font-mono">Lulusan {arch.graduation_year}</span>
-                                </div>
-                                <h4 className="mt-1 text-sm font-bold text-slate-900">{arch.title}</h4>
-                                <p className="mt-1 text-xs text-slate-600">{arch.abstract}</p>
-                                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                                    <span className="text-[11px] font-medium text-slate-500">
-                                        Penulis: {arch.author_name} ({arch.author_nim})
-                                    </span>
-                                    <div className="flex flex-wrap gap-1">
-                                        {arch.keywords.map((kw) => (
-                                            <span
-                                                key={kw}
-                                                className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600"
-                                            >
-                                                {kw}
-                                            </span>
-                                        ))}
+                        </div>
+                        <div className="divide-y divide-[#E5E9EE] overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white">
+                            {archivedTheses.map((arch) => (
+                                <div key={arch.id} className="p-4">
+                                    <div className="flex items-center justify-between text-[11px]">
+                                        <span className="font-semibold text-[#005596]">{arch.research_field}</span>
+                                        <span className="font-mono text-[#525D6A]">Lulusan {arch.graduation_year}</span>
+                                    </div>
+                                    <h4 className="mt-1 font-serif text-sm font-bold text-[#0B2545]">{arch.title}</h4>
+                                    <p className="mt-1 text-xs leading-relaxed text-[#525D6A]">{arch.abstract}</p>
+                                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                                        <span className="font-mono text-[11px] text-[#525D6A]">
+                                            {arch.author_name} ({arch.author_nim})
+                                        </span>
+                                        <div className="flex flex-wrap gap-1">
+                                            {arch.keywords.map((kw) => (
+                                                <span
+                                                    key={kw}
+                                                    className="rounded-[3px] border border-[#D5DCE3] bg-[#F4F6F8] px-1.5 py-0.5 font-mono text-[10px] text-[#525D6A]"
+                                                >
+                                                    {kw}
+                                                </span>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
+                            ))}
+                        </div>
                     </div>
                 </div>
             )}

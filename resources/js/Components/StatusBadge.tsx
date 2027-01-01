@@ -1,33 +1,56 @@
 import React from 'react';
 
 export function ThesisStatusBadge({ status, label }: { status: string; label?: string }) {
-    const styles: Record<string, string> = {
-        topic_proposed: 'bg-amber-50 text-amber-800 ring-amber-600/20',
-        topic_approved: 'bg-sky-50 text-sky-800 ring-sky-600/20',
-        in_progress: 'bg-indigo-50 text-indigo-700 ring-indigo-600/20',
-        revision_requested: 'bg-rose-50 text-rose-700 ring-rose-600/20',
-        ready_for_defense: 'bg-violet-50 text-violet-700 ring-violet-600/20',
-        defense_scheduled: 'bg-cyan-50 text-cyan-800 ring-cyan-600/20',
-        completed: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
+    const config: Record<string, { box: string; dot: string; text: string }> = {
+        topic_proposed: {
+            box: 'border-[#E27F2D]/40 bg-[#FFF8F1] text-[#9A4D0C]',
+            dot: 'bg-[#E27F2D]',
+            text: 'Proposal Diajukan',
+        },
+        topic_approved: {
+            box: 'border-[#008ED6]/35 bg-[#F0F8FE] text-[#005596]',
+            dot: 'bg-[#008ED6]',
+            text: 'Topik Disetujui',
+        },
+        in_progress: {
+            box: 'border-[#005596]/30 bg-[#F2F6FA] text-[#0B2545]',
+            dot: 'bg-[#005596]',
+            text: 'Bimbingan Berjalan',
+        },
+        revision_requested: {
+            box: 'border-[#C93B2B]/35 bg-[#FDF3F2] text-[#991B1B]',
+            dot: 'bg-[#C93B2B]',
+            text: 'Perlu Revisi',
+        },
+        ready_for_defense: {
+            box: 'border-[#005596]/40 bg-[#EBF4FC] text-[#004175]',
+            dot: 'bg-[#005596]',
+            text: 'Siap Sidang',
+        },
+        defense_scheduled: {
+            box: 'border-[#008ED6]/45 bg-[#EBF7FD] text-[#005A8D]',
+            dot: 'bg-[#008ED6]',
+            text: 'Sidang Terjadwal',
+        },
+        completed: {
+            box: 'border-[#1F7A4C]/35 bg-[#F1F9F4] text-[#165B37]',
+            dot: 'bg-[#1F7A4C]',
+            text: 'Lulus Sidang',
+        },
     };
 
-    const defaultLabels: Record<string, string> = {
-        topic_proposed: 'Proposal Diajukan',
-        topic_approved: 'Topik Disetujui',
-        in_progress: 'Bimbingan Berjalan',
-        revision_requested: 'Perlu Revisi',
-        ready_for_defense: 'Siap Sidang',
-        defense_scheduled: 'Sidang Terjadwal',
-        completed: 'Lulus Sidang',
+    const current = config[status] ?? {
+        box: 'border-[#D5DCE3] bg-[#F4F6F8] text-[#525D6A]',
+        dot: 'bg-[#525D6A]',
+        text: status,
     };
 
     return (
         <span
-            className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${
-                styles[status] ?? 'bg-slate-100 text-slate-700 ring-slate-500/20'
-            }`}
+            className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold tracking-tight ${current.box}`}
         >
-            {label ?? defaultLabels[status] ?? status}
+            <span className={`h-1.5 w-1.5 shrink-0 rounded-[1px] ${current.dot}`} />
+            {label ?? current.text}
         </span>
     );
 }
@@ -35,30 +58,41 @@ export function ThesisStatusBadge({ status, label }: { status: string; label?: s
 export function SimilarityScoreBadge({ score }: { score: number }) {
     const tone =
         score >= 60
-            ? 'bg-rose-50 text-rose-700 ring-rose-600/25'
+            ? 'border-[#C93B2B]/35 bg-[#FDF3F2] text-[#991B1B]'
             : score >= 35
-              ? 'bg-amber-50 text-amber-800 ring-amber-600/25'
-              : 'bg-emerald-50 text-emerald-700 ring-emerald-600/25';
+              ? 'border-[#E27F2D]/40 bg-[#FFF8F1] text-[#9A4D0C]'
+              : 'border-[#1F7A4C]/30 bg-[#F1F9F4] text-[#165B37]';
 
-    const prefix = score >= 60 ? 'Risiko Tinggi' : score >= 35 ? 'Moderat' : 'Aman';
+    const label = score >= 60 ? 'Tinggi' : score >= 35 ? 'Moderat' : 'Aman';
 
     return (
-        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${tone}`}>
+        <span
+            className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums ${tone}`}
+        >
             <span>{score.toFixed(1)}%</span>
-            <span className="opacity-75">({prefix})</span>
+            <span className="font-sans text-[10px] opacity-80">· {label}</span>
         </span>
     );
 }
 
 export function ReviewStatusBadge({ status }: { status: 'pending' | 'approved' | 'revision_needed' }) {
     const map = {
-        pending: { label: 'Menunggu Review', cls: 'bg-amber-50 text-amber-700 ring-amber-600/20' },
-        approved: { label: 'ACC Dosen', cls: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20' },
-        revision_needed: { label: 'Revisi Diminta', cls: 'bg-rose-50 text-rose-700 ring-rose-600/20' },
+        pending: {
+            label: 'Menunggu Evaluasi',
+            cls: 'border-[#E27F2D]/40 bg-[#FFF8F1] text-[#9A4D0C]',
+        },
+        approved: {
+            label: 'Disetujui (ACC)',
+            cls: 'border-[#1F7A4C]/35 bg-[#F1F9F4] text-[#165B37]',
+        },
+        revision_needed: {
+            label: 'Perlu Revisi',
+            cls: 'border-[#C93B2B]/35 bg-[#FDF3F2] text-[#991B1B]',
+        },
     };
     const item = map[status] ?? map.pending;
     return (
-        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${item.cls}`}>
+        <span className={`inline-flex items-center rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold ${item.cls}`}>
             {item.label}
         </span>
     );

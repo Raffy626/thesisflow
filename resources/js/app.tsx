@@ -4,7 +4,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 
 createInertiaApp({
-    title: (title) => (title ? `${title} — ThesisFlow` : 'ThesisFlow — Academic Thesis & Defense Platform'),
+    title: (title) => (title ? `${title} | ThesisFlow BINUS` : 'ThesisFlow | BINUS Academic Thesis System'),
     resolve: (name) => {
         const pages = import.meta.glob<{ default: React.ComponentType }>('./Pages/**/*.tsx', { eager: true });
         const page = pages[`./Pages/${name}.tsx`];
@@ -18,7 +18,7 @@ createInertiaApp({
         createRoot(el).render(<App {...props} />);
     },
     progress: {
-        color: '#4f46e5',
-        showSpinner: true,
+        color: '#E27F2D',
+        showSpinner: false,
     },
 });

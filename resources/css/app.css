@@ -7,6 +7,31 @@
 @source '../**/*.ts';
 
 @theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, Cambria, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Official BINUS University Inspired Palette */
+    --color-binus-navy: #0B2545;
+    --color-binus-blue: #005596;
+    --color-binus-cerulean: #008ED6;
+    --color-binus-orange: #E27F2D;
+    --color-binus-amber: #F18700;
+    --color-binus-ink: #181916;
+    --color-binus-muted: #525D6A;
+    --color-binus-canvas: #F4F6F8;
+    --color-binus-subtle: #ECEFF3;
+    --color-binus-border: #D5DCE3;
+}
+
+@layer base {
+    body {
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        color: #181916;
+        background-color: #F4F6F8;
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
 }

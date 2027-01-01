@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { router } from '@inertiajs/react';
-import { Award, Calendar, CheckCircle2, ClipboardCheck, Clock, GraduationCap, Users } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { ExaminerScheduleItem, ThesisData } from '@/types/thesis';
 import { SimilarityScoreBadge, ThesisStatusBadge } from './StatusBadge';
 import RevisionDiffViewer from './RevisionDiffViewer';
@@ -11,9 +11,7 @@ interface Props {
 }
 
 export default function LecturerWorkspace({ supervisedTheses, examinerSchedules }: Props) {
-    const [selectedThesisId, setSelectedThesisId] = useState<number | null>(
-        supervisedTheses[0]?.id ?? null,
-    );
+    const [selectedThesisId, setSelectedThesisId] = useState<number | null>(supervisedTheses[0]?.id ?? null);
     const [scoreInputs, setScoreInputs] = useState<Record<number, string>>({});
 
     const selectedThesis =
@@ -32,107 +30,107 @@ export default function LecturerWorkspace({ supervisedTheses, examinerSchedules 
         const val = parseFloat(scoreInputs[scheduleId] || '88.5');
         if (Number.isNaN(val) || val < 50 || val > 100) return;
 
-        router.post(
-            `/defenses/${scheduleId}/complete`,
-            { final_score: val },
-            { preserveScroll: true },
-        );
+        router.post(`/defenses/${scheduleId}/complete`, { final_score: val }, { preserveScroll: true });
     };
 
     return (
         <div className="space-y-6">
-            {/* Lecturer KPI Strip */}
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                        <span>Mahasiswa Bimbingan</span>
-                        <Users className="h-4 w-4 text-indigo-600" />
+            {/* Unified Architectural Metrics Ledger (Zero Pastel Rainbow Boxes) */}
+            <div className="grid grid-cols-2 divide-x divide-y divide-[#D5DCE3] overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white lg:grid-cols-4 lg:divide-y-0">
+                <div className="p-4">
+                    <div className="font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        Mahasiswa Bimbingan
                     </div>
-                    <div className="mt-2 font-mono text-2xl font-extrabold text-slate-900">
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#0B2545]">
                         {supervisedTheses.length}
                     </div>
                 </div>
-                <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 shadow-xs">
-                    <div className="flex items-center justify-between text-xs font-semibold text-amber-800">
-                        <span>Draft Menunggu Review</span>
-                        <Clock className="h-4 w-4 text-amber-600" />
+                <div className="p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        <span className="h-2 w-2 rounded-[1px] bg-[#E27F2D]" />
+                        Naskah Menunggu Evaluasi
                     </div>
-                    <div className="mt-2 font-mono text-2xl font-extrabold text-amber-900">
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#181916]">
                         {pendingRevisionsCount}
                     </div>
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                        <span>Jadwal Sidang & Menguji</span>
-                        <Calendar className="h-4 w-4 text-cyan-600" />
+                <div className="p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        <span className="h-2 w-2 rounded-[1px] bg-[#008ED6]" />
+                        Penugasan Sidang
                     </div>
-                    <div className="mt-2 font-mono text-2xl font-extrabold text-slate-900">
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#181916]">
                         {examinerSchedules.length}
                     </div>
                 </div>
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-xs">
-                    <div className="flex items-center justify-between text-xs font-semibold text-emerald-800">
-                        <span>Bimbingan Lulus</span>
-                        <GraduationCap className="h-4 w-4 text-emerald-600" />
+                <div className="p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        <span className="h-2 w-2 rounded-[1px] bg-[#1F7A4C]" />
+                        Bimbingan Lulus
                     </div>
-                    <div className="mt-2 font-mono text-2xl font-extrabold text-emerald-900">
+                    <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#181916]">
                         {supervisedTheses.filter((t) => t.status === 'completed').length}
                     </div>
                 </div>
             </div>
 
-            {/* Split-pane Supervisee Review Console */}
+            {/* Split-Pane Supervisee Evaluation Console */}
             <div className="grid gap-6 lg:grid-cols-12">
-                <div className="space-y-3 lg:col-span-4">
-                    <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-                        Daftar Mahasiswa Bimbingan
-                    </h3>
-                    {supervisedTheses.map((item) => {
-                        const isSelected = selectedThesis?.id === item.id;
-                        const pendingCount = item.revisions.filter((r) => r.review_status === 'pending').length;
+                <div className="space-y-2.5 lg:col-span-4">
+                    <div className="font-mono text-[11px] font-semibold tracking-wider text-[#525D6A] uppercase">
+                        Daftar Mahasiswa Bimbingan ({supervisedTheses.length})
+                    </div>
 
-                        return (
-                            <button
-                                key={item.id}
-                                type="button"
-                                onClick={() => setSelectedThesisId(item.id)}
-                                className={`w-full cursor-pointer rounded-2xl border p-4 text-left transition ${
-                                    isSelected
-                                        ? 'border-indigo-600 bg-indigo-50/40 ring-2 ring-indigo-600/15'
-                                        : 'border-slate-200 bg-white hover:border-slate-300'
-                                }`}
-                            >
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-sm font-bold text-slate-900">{item.student.name}</span>
-                                    {pendingCount > 0 && (
-                                        <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white">
-                                            {pendingCount} Draft Baru
-                                        </span>
-                                    )}
-                                </div>
-                                <div className="mt-0.5 font-mono text-[11px] text-slate-500">
-                                    NIM {item.student.identifier} • Bab {item.current_chapter}/5
-                                </div>
-                                <p className="mt-2 line-clamp-2 text-xs font-medium text-slate-700">{item.title}</p>
-                                <div className="mt-3 flex flex-wrap items-center gap-2">
-                                    <ThesisStatusBadge status={item.status} label={item.status_label} />
-                                    <SimilarityScoreBadge score={item.similarity_score} />
-                                </div>
-                            </button>
-                        );
-                    })}
+                    <div className="divide-y divide-[#E5E9EE] overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white">
+                        {supervisedTheses.map((item) => {
+                            const isSelected = selectedThesis?.id === item.id;
+                            const pendingCount = item.revisions.filter((r) => r.review_status === 'pending').length;
+
+                            return (
+                                <button
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() => setSelectedThesisId(item.id)}
+                                    className={`w-full cursor-pointer border-l-3 p-4 text-left transition ${
+                                        isSelected
+                                            ? 'border-l-[#E27F2D] bg-[#F8FAFC]'
+                                            : 'border-l-transparent bg-white hover:bg-[#FAFBFD]'
+                                    }`}
+                                >
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="text-sm font-bold text-[#0B2545]">{item.student.name}</span>
+                                        {pendingCount > 0 && (
+                                            <span className="rounded-[3px] bg-[#E27F2D] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                                                {pendingCount} BARU
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className="mt-0.5 font-mono text-[11px] text-[#525D6A]">
+                                        NIM {item.student.identifier} · Bab {item.current_chapter}/5
+                                    </div>
+                                    <p className="mt-1.5 line-clamp-2 font-serif text-xs font-semibold text-[#181916]">
+                                        {item.title}
+                                    </p>
+                                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                                        <ThesisStatusBadge status={item.status} label={item.status_label} />
+                                        <SimilarityScoreBadge score={item.similarity_score} />
+                                    </div>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
 
-                <div className="space-y-6 lg:col-span-8">
+                <div className="space-y-5 lg:col-span-8">
                     {selectedThesis ? (
                         <>
-                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="rounded-[6px] border border-[#D5DCE3] border-t-3 border-t-[#005596] bg-white p-5">
+                                <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div>
-                                        <span className="font-mono text-xs text-indigo-600">
-                                            {selectedThesis.student.name} ({selectedThesis.student.identifier})
-                                        </span>
-                                        <h3 className="mt-1 text-lg font-bold text-slate-900">
+                                        <div className="font-mono text-xs text-[#005596]">
+                                            {selectedThesis.student.name} · NIM {selectedThesis.student.identifier}
+                                        </div>
+                                        <h3 className="mt-1 font-serif text-lg font-bold text-[#0B2545]">
                                             {selectedThesis.title}
                                         </h3>
                                     </div>
@@ -141,37 +139,34 @@ export default function LecturerWorkspace({ supervisedTheses, examinerSchedules 
                                         label={selectedThesis.status_label}
                                     />
                                 </div>
-                                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                                    {selectedThesis.abstract}
-                                </p>
+                                <p className="mt-2 text-xs leading-relaxed text-[#525D6A]">{selectedThesis.abstract}</p>
 
-                                {/* Unverified Guidance Logs Quick Approval */}
                                 {selectedThesis.guidance_logs.some((g) => !g.is_verified) && (
-                                    <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-3.5">
-                                        <div className="text-xs font-bold text-amber-900">
-                                            Log Bimbingan Menunggu Verifikasi Dosen:
+                                    <div className="mt-4 rounded-[5px] border border-[#E27F2D]/40 border-l-4 border-l-[#E27F2D] bg-[#FFFDF9] p-3.5">
+                                        <div className="text-xs font-bold text-[#0B2545]">
+                                            Permohonan Verifikasi Buku Bimbingan
                                         </div>
-                                        <div className="mt-2 space-y-2">
+                                        <div className="mt-2 divide-y divide-[#ECEFF3]">
                                             {selectedThesis.guidance_logs
                                                 .filter((g) => !g.is_verified)
                                                 .map((log) => (
                                                     <div
                                                         key={log.id}
-                                                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-xs shadow-2xs"
+                                                        className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs"
                                                     >
                                                         <div>
-                                                            <span className="font-mono font-semibold text-slate-700">
+                                                            <span className="font-mono font-semibold text-[#525D6A]">
                                                                 {log.meeting_date_formatted}
                                                             </span>{' '}
-                                                            — <strong>{log.topic_discussed}</strong>
+                                                            — <strong className="text-[#181916]">{log.topic_discussed}</strong>
                                                         </div>
                                                         <button
                                                             type="button"
                                                             onClick={() => verifyGuidance(log.id)}
-                                                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+                                                            className="inline-flex cursor-pointer items-center gap-1 rounded-[4px] bg-[#005596] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#0B2545]"
                                                         >
-                                                            <ClipboardCheck className="h-3.5 w-3.5" />
-                                                            Verifikasi Log
+                                                            <Check className="h-3 w-3" />
+                                                            Sahkan Sesi
                                                         </button>
                                                     </div>
                                                 ))}
@@ -186,52 +181,53 @@ export default function LecturerWorkspace({ supervisedTheses, examinerSchedules 
                 </div>
             </div>
 
-            {/* Examiner & Supervisor Defense Schedule Table */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                <h3 className="text-sm font-bold text-slate-900">
-                    Jadwal Menguji & Pengesahan Nilai Sidang Skripsi
-                </h3>
-                <div className="mt-4 overflow-x-auto">
+            {/* Defense Schedule & Grading Table */}
+            <div className="overflow-hidden rounded-[6px] border border-[#D5DCE3] bg-white">
+                <div className="border-b border-[#D5DCE3] bg-[#F8FAFC] px-5 py-3">
+                    <h3 className="font-serif text-base font-bold text-[#0B2545]">
+                        Jadwal Sidang &amp; Pengesahan Nilai Akhir
+                    </h3>
+                </div>
+                <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                        <thead className="border-b border-slate-200 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                        <thead className="border-b border-[#D5DCE3] bg-[#FAFBFD] font-mono text-[10px] font-semibold tracking-wider text-[#525D6A] uppercase">
                             <tr>
-                                <th className="pb-2.5">Mahasiswa & Judul</th>
-                                <th className="pb-2.5">Peran</th>
-                                <th className="pb-2.5">Jadwal & Ruangan</th>
-                                <th className="pb-2.5 text-right">Penilaian Akhir</th>
+                                <th className="px-5 py-2.5">Mahasiswa &amp; Judul Skripsi</th>
+                                <th className="px-5 py-2.5">Penugasan</th>
+                                <th className="px-5 py-2.5">Waktu &amp; Ruangan</th>
+                                <th className="px-5 py-2.5 text-right">Berita Acara Nilai</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-[#ECEFF3]">
                             {examinerSchedules.map((sched) => (
                                 <tr key={sched.id}>
-                                    <td className="py-3 pr-4">
-                                        <div className="font-bold text-slate-900">
+                                    <td className="px-5 py-3.5">
+                                        <div className="font-bold text-[#0B2545]">
                                             {sched.student_name}{' '}
-                                            <span className="font-mono font-normal text-slate-500">
+                                            <span className="font-mono font-normal text-[#525D6A]">
                                                 ({sched.student_nim})
                                             </span>
                                         </div>
-                                        <div className="mt-0.5 max-w-md truncate text-slate-600">
+                                        <div className="mt-0.5 max-w-md truncate font-serif text-[#181916]">
                                             {sched.thesis_title}
                                         </div>
                                     </td>
-                                    <td className="py-3 pr-4">
-                                        <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700">
+                                    <td className="px-5 py-3.5">
+                                        <span className="rounded-[4px] border border-[#D5DCE3] bg-[#F4F6F8] px-2 py-0.5 font-medium text-[#0B2545]">
                                             {sched.role_in_defense}
                                         </span>
                                     </td>
-                                    <td className="py-3 pr-4 font-mono text-slate-700">
+                                    <td className="px-5 py-3.5 font-mono text-[#181916]">
                                         <div>
-                                            {sched.scheduled_date} • {sched.start_time}–{sched.end_time}
+                                            {sched.scheduled_date} · {sched.start_time}–{sched.end_time}
                                         </div>
-                                        <div className="text-[11px] text-slate-500">
+                                        <div className="text-[11px] text-[#525D6A]">
                                             {sched.room_code} ({sched.room_campus})
                                         </div>
                                     </td>
-                                    <td className="py-3 text-right">
+                                    <td className="px-5 py-3.5 text-right">
                                         {sched.status === 'completed' ? (
-                                            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 font-mono font-bold text-emerald-700">
-                                                <CheckCircle2 className="h-3.5 w-3.5" />
+                                            <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#1F7A4C]/35 bg-[#F1F9F4] px-2.5 py-1 font-mono font-bold text-[#165B37]">
                                                 {sched.final_score} ({sched.grade_letter})
                                             </span>
                                         ) : (
@@ -248,15 +244,14 @@ export default function LecturerWorkspace({ supervisedTheses, examinerSchedules 
                                                             [sched.id]: e.target.value,
                                                         }))
                                                     }
-                                                    className="w-16 rounded-lg border border-slate-300 px-2 py-1 text-right font-mono text-xs"
+                                                    className="w-16 rounded-[4px] border border-[#C5CED8] px-2 py-1 text-right font-mono text-xs"
                                                 />
                                                 <button
                                                     type="button"
                                                     onClick={() => submitFinalScore(sched.id)}
-                                                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-700"
+                                                    className="cursor-pointer rounded-[4px] bg-[#005596] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#0B2545]"
                                                 >
-                                                    <Award className="h-3.5 w-3.5" />
-                                                    Sahkan Lulus
+                                                    Sahkan Nilai
                                                 </button>
                                             </div>
                                         )}
