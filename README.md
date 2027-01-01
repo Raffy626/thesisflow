@@ -1,5 +1,10 @@
 # ThesisFlow — Academic Thesis Lifecycle, Topic Similarity Copilot & Auto-Scheduler
 
+[![ThesisFlow CI](https://github.com/Raffy626/thesisflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Raffy626/thesisflow/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-thesisflow--sable.vercel.app-4f46e5)](https://thesisflow-sable.vercel.app)
+
+> **Live Production Demo:** [https://thesisflow-sable.vercel.app](https://thesisflow-sable.vercel.app) *(Tersedia fitur 1-Click Instant Demo Login untuk Mahasiswa, Dosen Pembimbing, dan Kaprodi tanpa perlu registrasi)*
+
 **ThesisFlow** adalah platform manajemen skripsi, bimbingan akademik, deteksi kemiripan topik, dan penjadwalan sidang otomatis berbasis **Laravel 13 + Inertia.js + React + TypeScript + Tailwind CSS v4**.
 
 Project ini dirancang untuk menyelesaikan masalah klasik operasional akademik di kampus: duplikasi topik skripsi antar-angkatan, revisi dokumen yang tercecer tanpa histori perubahan (*diff*), log bimbingan manual, serta bentrok jadwal antara Dosen Pembimbing, 2 Dosen Penguji, dan Ruangan Sidang.
